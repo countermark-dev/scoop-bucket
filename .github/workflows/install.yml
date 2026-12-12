@@ -32,7 +32,7 @@ jobs:
       - name: Install countermark from this checkout
         shell: pwsh
         run: |
-          scoop install .\countermark.json
+          scoop install .\bucket\countermark.json
           if ($LASTEXITCODE -ne 0) { exit 1 }
           countermark version
           if ($LASTEXITCODE -ne 0) { exit 1 }
