@@ -1,0 +1,38 @@
+name: install
+
+# Installs countermark from this checkout's manifest on Windows, so a broken
+# manifest never reaches main.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: install (windows-latest)
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Scoop
+        shell: pwsh
+        run: |
+          Invoke-RestMethod -Uri https://get.scoop.sh -OutFile install-scoop.ps1
+          .\install-scoop.ps1 -RunAsAdmin
+          Add-Content $env:GITHUB_PATH "$env:USERPROFILE\scoop\shims"
+
+      - name: Install countermark from this checkout
+        shell: pwsh
+        run: |
+          scoop install .\bucket\countermark.json
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          countermark version
+          if ($LASTEXITCODE -ne 0) { exit 1 }
