@@ -36,3 +36,14 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit 1 }
           countermark version
           if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Install countermark the way users do, from GitHub
+        if: github.event_name != 'pull_request'
+        shell: pwsh
+        run: |
+          scoop uninstall countermark
+          scoop bucket add countermark https://github.com/countermark-dev/scoop-bucket
+          scoop install countermark/countermark
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          countermark version
+          if ($LASTEXITCODE -ne 0) { exit 1 }
