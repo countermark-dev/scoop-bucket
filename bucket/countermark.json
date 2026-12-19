@@ -1,19 +1,19 @@
 {
-    "version": "0.2.15",
+    "version": "0.2.16",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/countermark-dev/countermark/releases/download/v0.2.15/countermark_0.2.15_windows_amd64.zip",
+            "url": "https://github.com/countermark-dev/countermark/releases/download/v0.2.16/countermark_0.2.16_windows_amd64.zip",
             "bin": [
                 "countermark.exe"
             ],
-            "hash": "45df394706330eaf5a1625f95de22966e3d1e821eda1d8a0e2bb8a3c8e84b496"
+            "hash": "0901894b9418d2a330bbd038477b6469bf300bfb8e71dc6e77692ce9e7760234"
         },
         "arm64": {
-            "url": "https://github.com/countermark-dev/countermark/releases/download/v0.2.15/countermark_0.2.15_windows_arm64.zip",
+            "url": "https://github.com/countermark-dev/countermark/releases/download/v0.2.16/countermark_0.2.16_windows_arm64.zip",
             "bin": [
                 "countermark.exe"
             ],
-            "hash": "2c98f3fbbecdee4786c2ec46c3589ee9f7a7536e5bfc4b031b5f54cd8fe702fd"
+            "hash": "7e595b0cb34b089e275612cfbf3b512d01f49e0a7ca1546535441fdf87304ea4"
         }
     },
     "homepage": "https://countermark.sh",
